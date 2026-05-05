@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: #000000;
+  --color-foreground: #ededed;
+  
+  --color-card: #000000;
+  --color-card-foreground: #ededed;
+  
+  --color-border: #1f1f1f;
+  --color-muted: #111111;
+  --color-muted-foreground: #a1a1aa;
+  
+  --color-primary: #fce83a;
+  --color-primary-foreground: #000000;
+  
+  --color-secondary: #ffffff;
+  --color-secondary-foreground: #000000;
+  
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", monospace;
+  
+  --radius: 0;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply font-sans antialiased bg-background text-foreground selection:bg-primary selection:text-primary-foreground;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
