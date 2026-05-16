@@ -1,6 +1,16 @@
 ---
 import '../styles/global.css';
 import vadeloEbookFactory from '../assets/vadelo-ebook-factory.png';
+
+const links = {
+  repo: 'https://github.com/deandevz/king-context',
+  npm: 'https://www.npmjs.com/package/@king-context/cli',
+  docs: 'https://github.com/deandevz/king-context/blob/main/docs/CLI_GUIDE.md',
+  benchmarks: 'https://github.com/deandevz/king-context/blob/main/BENCHMARK.md',
+  roadmap: 'https://github.com/deandevz/king-context#roadmap',
+  issues: 'https://github.com/deandevz/king-context/issues',
+  cookbook: 'https://github.com/Vadelo/ebook-factory',
+};
 ---
 
 <!doctype html>
@@ -15,7 +25,7 @@ import vadeloEbookFactory from '../assets/vadelo-ebook-factory.png';
   <div class="page">
     <div class="nav-wrap">
       <nav class="navbar" aria-label="Primary">
-        <a class="brand" href="#">
+        <a class="brand" href={links.repo}>
           <span class="logo" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="King Context K">
               <path d="M3 2h4v6h2.1L14 2h4l-6.2 7.3L18 18h-4.5l-4.4-6.4H7V18H3V2Z" fill="#EEEEEC"/>
@@ -24,13 +34,13 @@ import vadeloEbookFactory from '../assets/vadelo-ebook-factory.png';
           King Context
         </a>
         <div class="nav-links" aria-label="Navigation links">
-          <a href="#docs">Docs</a><span>·</span>
-          <a href="#benchmarks">Benchmarks</a><span>·</span>
+          <a href={links.docs}>Docs</a><span>·</span>
+          <a href={links.benchmarks}>Benchmarks</a><span>·</span>
           <a href="#cookbooks">Cookbooks</a><span>·</span>
-          <a href="#blog">Blog</a><span>·</span>
-          <a href="#github">GitHub</a>
+          <a href={links.roadmap}>Roadmap</a><span>·</span>
+          <a href={links.repo}>GitHub</a>
         </div>
-        <a class="badge" href="#github" aria-label="GitHub">
+        <a class="badge" href={links.repo} aria-label="GitHub">
           <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
             <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
           </svg>
@@ -47,8 +57,8 @@ import vadeloEbookFactory from '../assets/vadelo-ebook-factory.png';
           <h1>A retrieval layer for AI agents</h1>
           <p class="hero-sub">Local first, token efficient, open source.</p>
           <div class="cta-row">
-            <a class="button primary square mono" href="#install">npx @king-context/cli init</a>
-            <a class="button" href="#docs">Read Docs</a>
+            <a class="button primary square mono" href={links.npm}>npx @king-context/cli init</a>
+            <a class="button" href={links.docs}>Read Docs</a>
           </div>
         </div>
 
@@ -239,7 +249,7 @@ import vadeloEbookFactory from '../assets/vadelo-ebook-factory.png';
             <h3>ebook-factory by @Vadelo</h3>
             <p>Content pipeline cookbook for turning retrieved context into repeatable ebook production flows.</p>
             <div class="cta-row">
-              <a class="button github" href="#github" aria-label="View ebook-factory on GitHub">
+              <a class="button github" href={links.cookbook} aria-label="View ebook-factory on GitHub">
                 <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                   <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
                 </svg>
@@ -254,8 +264,8 @@ import vadeloEbookFactory from '../assets/vadelo-ebook-factory.png';
         <h2>Stop dumping. Start retrieving.</h2>
         <div class="install-box mono">npx @king-context/cli init</div>
         <div class="cta-row">
-          <a class="button primary" href="#docs">Quick Start</a>
-          <a class="button github" href="#github" aria-label="Star on GitHub">
+          <a class="button primary" href="https://github.com/deandevz/king-context#quick-start">Quick Start</a>
+          <a class="button github" href={links.repo} aria-label="Star on GitHub">
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
             </svg>
@@ -267,22 +277,22 @@ import vadeloEbookFactory from '../assets/vadelo-ebook-factory.png';
       <footer id="github">
         <div class="footer-grid">
           <div class="footer-col">
-            <a class="brand" href="#"><span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 2h4v6h2.1L14 2h4l-6.2 7.3L18 18h-4.5l-4.4-6.4H7V18H3V2Z" fill="#EEEEEC"/></svg></span>King Context</a>
+            <a class="brand" href={links.repo}><span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 2h4v6h2.1L14 2h4l-6.2 7.3L18 18h-4.5l-4.4-6.4H7V18H3V2Z" fill="#EEEEEC"/></svg></span>King Context</a>
             <span class="dev-credit mono">dev by <strong>deandevz</strong> with <span class="coffee" aria-hidden="true">☕️</span></span>
           </div>
           <div class="footer-col">
             <strong>Platform</strong>
-            <a href="#docs">Docs</a>
-            <a href="#install">CLI Guide</a>
-            <a href="#benchmarks">Benchmarks</a>
-            <a href="#docs">Roadmap</a>
+            <a href={links.docs}>Docs</a>
+            <a href={links.docs}>CLI Guide</a>
+            <a href={links.benchmarks}>Benchmarks</a>
+            <a href={links.roadmap}>Roadmap</a>
           </div>
           <div class="footer-col">
             <strong>Community</strong>
-            <a href="#github">GitHub</a>
-            <a href="#github">Issues</a>
-            <a href="#github">Discord</a>
-            <a href="#github">Twitter</a>
+            <a href={links.repo}>GitHub</a>
+            <a href={links.issues}>Issues</a>
+            <a href={links.npm}>npm</a>
+            <a href={links.cookbook}>Cookbook</a>
           </div>
         </div>
       </footer>
