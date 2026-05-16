@@ -1,0 +1,293 @@
+---
+import '../styles/global.css';
+import vadeloEbookFactory from '../assets/vadelo-ebook-factory.png';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>King Context | Retrieval layer for AI agents</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' fill='%23161615'/%3E%3Cpath d='M3 2h4v6h2.1L14 2h4l-6.2 7.3L18 18h-4.5l-4.4-6.4H7V18H3V2Z' fill='%23EEEEEC'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+  <div class="page">
+    <div class="nav-wrap">
+      <nav class="navbar" aria-label="Primary">
+        <a class="brand" href="#">
+          <span class="logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="King Context K">
+              <path d="M3 2h4v6h2.1L14 2h4l-6.2 7.3L18 18h-4.5l-4.4-6.4H7V18H3V2Z" fill="#EEEEEC"/>
+            </svg>
+          </span>
+          King Context
+        </a>
+        <div class="nav-links" aria-label="Navigation links">
+          <a href="#docs">Docs</a><span>·</span>
+          <a href="#benchmarks">Benchmarks</a><span>·</span>
+          <a href="#cookbooks">Cookbooks</a><span>·</span>
+          <a href="#blog">Blog</a><span>·</span>
+          <a href="#github">GitHub</a>
+        </div>
+        <a class="badge" href="#github" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+          GitHub
+        </a>
+        <a class="button primary" href="#install">Install</a>
+      </nav>
+    </div>
+
+    <main class="shell">
+      <section class="hero" id="docs">
+        <div class="hero-copy">
+          <div class="hero-meta mono"><span>KING_CONTEXT</span><span>/</span><span>LOCAL_RETRIEVAL_LAYER</span></div>
+          <h1>A retrieval layer for AI agents</h1>
+          <p class="hero-sub">Local first, token efficient, open source.</p>
+          <div class="cta-row">
+            <a class="button primary square mono" href="#install">npx @king-context/cli init</a>
+            <a class="button" href="#docs">Read Docs</a>
+          </div>
+        </div>
+
+        <div class="hero-panels" aria-label="Animated King Context workflow terminal">
+          <article class="workflow-terminal">
+            <div class="titlebar mono"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>KING_CONTEXT_WORKFLOW</span></div>
+            <div class="workflow-content mono">
+              <span class="workflow-row command" style="--delay: 0s"><span class="prompt">$</span> npx @king-context/cli init</span>
+              <span class="workflow-row dim" style="--delay: 1s">creating local retrieval layer</span>
+              <span class="workflow-row ok" style="--delay: 2s">initialized .king-context</span>
+              <span class="workflow-row command" style="--delay: 3s"><span class="prompt">$</span> king-scrape https://docs.stripe.com --name stripe --yes</span>
+              <span class="workflow-row dim indent" style="--delay: 4s">Resolving provider: Firecrawl</span>
+              <span class="workflow-row dim indent" style="--delay: 5s">Scraping https://docs.stripe.com</span>
+              <span class="workflow-row ok indent" style="--delay: 6s">indexed stripe</span>
+              <span class="workflow-row panel" style="--delay: 7s"><span class="property">metadata</span>: <span class="string">keywords</span>, <span class="string">use_cases</span>, <span class="string">tags</span>, <span class="string">priority</span></span>
+              <span class="workflow-row command" style="--delay: 8s"><span class="prompt">$</span> kctx search "authentication" --doc stripe</span>
+              <span class="workflow-row panel" style="--delay: 9s"><span class="definition">stripe/authentication</span> <span class="comment">preview ~400 tokens</span></span>
+              <span class="workflow-row command" style="--delay: 10s"><span class="prompt">$</span> kctx read stripe authentication --preview</span>
+              <span class="workflow-row dim indent" style="--delay: 11s">returning compact context slice</span>
+              <span class="workflow-row command" style="--delay: 12s"><span class="prompt">$</span> kctx grep "Bearer" --doc stripe --context 3</span>
+              <span class="workflow-row panel" style="--delay: 13s"><span class="property">result</span>: <span class="string">Bearer</span> token reference found in stripe docs</span>
+              <span class="workflow-row command" style="--delay: 14s"><span class="prompt">$</span> kctx install stripe@v1</span>
+              <span class="workflow-row ok workflow-cursor" style="--delay: 15s">ready for agent retrieval</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Benchmark highlights">
+        <div class="stat"><span class="stat-number">3.2x</span><span class="stat-label">Less Tokens Per Query</span></div>
+        <div class="stat"><span class="stat-number">170x</span><span class="stat-label">Faster Metadata Lookup</span></div>
+        <div class="stat"><span class="stat-number">100%</span><span class="stat-label">Correct Facts (no hallucinations)</span></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Use cases</h2>
+          <p>Retrieval patterns for agent workflows that need exact commands, low token pressure, and local memory.</p>
+        </div>
+        <div class="use-grid">
+          <article class="use-card" style="--pixel: var(--green)"><div class="pixel"><i></i><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i><i class="off"></i><i class="off"></i><i></i><i></i><i></i><i></i><i class="off"></i><i></i><i></i></div><h3>Vendor docs scraping</h3><p>king-scrape https://docs.stripe.com --name stripe --yes</p></article>
+          <article class="use-card" style="--pixel: var(--cyan)"><div class="pixel"><i></i><i class="off"></i><i></i><i class="off"></i><i class="off"></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i></i><i class="off"></i><i></i><i></i><i class="off"></i></div><h3>Open web research</h3><p>king-research "prompt engineering techniques" --high --yes</p></article>
+          <article class="use-card" style="--pixel: var(--yellow)"><div class="pixel"><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i><i class="off"></i><i class="off"></i><i></i><i></i><i></i></div><h3>Internal runbooks</h3><p>kctx read stripe authentication --preview</p></article>
+          <article class="use-card" style="--pixel: var(--purple)"><div class="pixel"><i class="off"></i><i></i><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i><i></i><i class="off"></i></div><h3>ADR memory</h3><p>kctx adr</p></article>
+          <article class="use-card" style="--pixel: var(--pink)"><div class="pixel"><i></i><i class="off"></i><i class="off"></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i></i></div><h3>Code agents</h3><p>kctx grep "Bearer" --doc stripe --context 3</p></article>
+          <article class="use-card" style="--pixel: var(--red)"><div class="pixel"><i></i><i></i><i class="off"></i><i class="off"></i><i></i><i class="off"></i><i></i><i class="off"></i><i class="off"></i><i></i><i class="off"></i><i></i><i class="off"></i><i class="off"></i><i></i><i></i></div><h3>Content pipelines</h3><p>Metadata-first retrieval for token efficient pipelines.</p></article>
+          <article class="use-card" style="--pixel: var(--tan)"><div class="pixel"><i class="off"></i><i></i><i class="off"></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i></i><i></i><i></i><i class="off"></i><i></i><i class="off"></i></div><h3>IDE integrations</h3><p>kctx search "authentication" --doc stripe</p></article>
+          <article class="use-card" style="--pixel: var(--orange)"><div class="pixel"><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i><i></i></div><h3>Self-evolving retrieval</h3><p>kctx install stripe@v1</p></article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p>Metadata narrows the search path before an agent reads full source text.</p>
+        </div>
+        <div class="work-grid">
+          <article class="code-card">
+            <div class="titlebar mono"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>metadata.json</span></div>
+            <pre class="mono json-editor"><code><span class="json-brace">&#123;</span>
+  <span class="property">"keywords"</span><span class="json-punc">:</span> <span class="json-brace">[</span>
+    <span class="string">"retrieval"</span><span class="json-comma">,</span>
+    <span class="string">"metadata"</span><span class="json-comma">,</span>
+    <span class="string">"token efficient"</span><span class="json-comma">,</span>
+    <span class="string">"local first"</span><span class="json-comma">,</span>
+    <span class="string">"open source"</span>
+  <span class="json-brace">]</span><span class="json-comma">,</span>
+  <span class="property">"use_cases"</span><span class="json-punc">:</span> <span class="json-brace">[</span>
+    <span class="string">"Vendor docs scraping"</span><span class="json-comma">,</span>
+    <span class="string">"Open web research"</span><span class="json-comma">,</span>
+    <span class="string">"Internal runbooks"</span><span class="json-comma">,</span>
+    <span class="string">"ADR memory"</span><span class="json-comma">,</span>
+    <span class="string">"Code agents"</span><span class="json-comma">,</span>
+    <span class="string">"Content pipelines"</span><span class="json-comma">,</span>
+    <span class="string">"IDE integrations"</span><span class="json-comma">,</span>
+    <span class="string">"Self-evolving retrieval"</span>
+  <span class="json-brace">]</span><span class="json-comma">,</span>
+  <span class="property">"tags"</span><span class="json-punc">:</span> <span class="json-brace">[</span>
+    <span class="string">"MCP"</span><span class="json-comma">,</span>
+    <span class="string">"CLI"</span><span class="json-comma">,</span>
+    <span class="string">"Firecrawl"</span><span class="json-comma">,</span>
+    <span class="string">"Crawl4AI"</span><span class="json-comma">,</span>
+    <span class="string">"Context7"</span>
+  <span class="json-brace">]</span><span class="json-comma">,</span>
+  <span class="property">"priority"</span><span class="json-punc">:</span> <span class="string">"high"</span>
+<span class="json-brace">&#125;</span></code></pre>
+          </article>
+          <div class="steps">
+            <article class="step"><span class="mono">01 keyword match</span><h3>Search metadata first</h3><p>kctx search "authentication" --doc stripe checks keywords, use_cases, tags, and priority before expanding context.</p></article>
+            <article class="step"><span class="mono">02 preview ~400 tokens</span><h3>Read the relevant slice</h3><p>kctx read stripe authentication --preview returns a compact preview instead of dumping an entire document.</p></article>
+            <article class="step"><span class="mono">03 full read</span><h3>Escalate only when needed</h3><p>The agent moves from metadata to preview to fulltext, preserving exact facts without unnecessary token load.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="benchmarks">
+        <div class="section-head">
+          <h2>Benchmarks vs Context7</h2>
+          <p>Round 1 compares MCP vs MCP. Round 2 compares Skill vs Skill.</p>
+        </div>
+        <div class="bench-grid">
+          <article class="bench-card">
+            <div class="titlebar bench-title mono"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>ROUND_1_MCP_VS_MCP</span></div>
+            <div class="bench-summary">
+              <div class="bench-chip mono"><span>Tokens</span><strong class="king">968</strong></div>
+              <div class="bench-chip mono"><span>Lookup</span><strong class="king">1.15ms</strong></div>
+              <div class="bench-chip mono"><span>Duplicates</span><strong class="king">0</strong></div>
+            </div>
+            <table>
+              <caption>Round 1 MCP vs MCP</caption>
+              <thead><tr><th>Metric</th><th>King Context</th><th>Context7</th></tr></thead>
+              <tbody>
+                <tr><td>Tokens</td><td class="king">968 tokens</td><td class="context7">3125</td></tr>
+                <tr><td>Metadata lookup</td><td class="king">1.15ms metadata</td><td class="context7">200-500ms</td></tr>
+                <tr><td>Fulltext</td><td class="king">97.83ms fulltext</td><td class="context7">—</td></tr>
+                <tr><td>Duplicates</td><td class="king">0 duplicates</td><td class="context7">11 duplicates</td></tr>
+                <tr><td>Relevance</td><td class="king">3.2 relevance</td><td class="context7">2.8</td></tr>
+                <tr><td>Implementability</td><td class="king">4.4 implementability</td><td class="context7">4.0</td></tr>
+              </tbody>
+            </table>
+          </article>
+          <article class="bench-card">
+            <div class="titlebar bench-title mono"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>ROUND_2_SKILL_VS_SKILL</span></div>
+            <div class="bench-summary">
+              <div class="bench-chip mono"><span>Median</span><strong class="king">901</strong></div>
+              <div class="bench-chip mono"><span>Correct</span><strong class="king">100%</strong></div>
+              <div class="bench-chip mono"><span>Quality</span><strong class="king">4.79</strong></div>
+            </div>
+            <table>
+              <caption>Round 2 Skill vs Skill</caption>
+              <thead><tr><th>Metric</th><th>King Context</th><th>Context7</th></tr></thead>
+              <tbody>
+                <tr><td>Average tokens</td><td class="king">1064 médio</td><td class="context7">1896 médio</td></tr>
+                <tr><td>Median tokens</td><td class="king">901 mediana</td><td class="context7">1750 mediana</td></tr>
+                <tr><td>Correct facts</td><td class="king">38/38 correct (100%)</td><td class="context7">32/38 (84%)</td></tr>
+                <tr><td>Hallucinations</td><td class="king">0.0 hallucinations</td><td class="context7">0.33 hallucinations</td></tr>
+                <tr><td>Quality</td><td class="king">4.79 quality</td><td class="context7">3.46 quality</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Scraper providers</h2>
+          <p>Firecrawl cloud zero-config or Crawl4AI local beta.</p>
+        </div>
+        <div class="providers">
+          <article class="provider-card">
+            <div class="titlebar mono"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>FIRECRAWL_PROVIDER</span></div>
+            <div class="provider-body">
+              <div class="provider-meta mono"><span>cloud</span><span>zero-config</span><span>docs scraping</span></div>
+              <h3>Firecrawl cloud zero-config</h3>
+              <p>Cloud provider path for docs scraping with no local crawler setup.</p>
+              <div class="snippet mono">
+                <span class="terminal-line"><span class="property">SCRAPE_PROVIDER</span>=<span class="string">firecrawl</span></span>
+                <span class="terminal-line"><span class="prompt">$</span> king-scrape https://docs.stripe.com --name stripe --yes</span>
+              </div>
+            </div>
+          </article>
+          <article class="provider-card">
+            <div class="titlebar mono"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>CRAWL4AI_PROVIDER</span></div>
+            <div class="provider-body">
+              <div class="provider-meta mono"><span>local</span><span>beta</span><span>controlled crawl</span></div>
+              <h3>Crawl4AI local beta</h3>
+              <p>Local provider path for teams that want scraping under local control.</p>
+              <div class="snippet mono">
+                <span class="terminal-line"><span class="property">SCRAPE_PROVIDER</span>=<span class="string">crawl4ai</span></span>
+                <span class="terminal-line"><span class="prompt">$</span> king-scrape https://docs.stripe.com --name stripe --yes</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="cookbooks">
+        <div class="section-head">
+          <h2>Cookbooks</h2>
+          <p>Reference workflows built on top of King Context.</p>
+        </div>
+        <article class="cookbook-card">
+          <div class="cookbook-media">
+            <img class="cookbook-image" src={vadeloEbookFactory.src} alt="Pixel-dithered ebook factory concept art for the ebook-factory cookbook">
+          </div>
+          <div class="cookbook-body">
+            <div class="cookbook-meta mono"><span>Content pipeline</span><span>King Context</span><span>@Vadelo</span></div>
+            <h3>ebook-factory by @Vadelo</h3>
+            <p>Content pipeline cookbook for turning retrieved context into repeatable ebook production flows.</p>
+            <div class="cta-row">
+              <a class="button github" href="#github" aria-label="View ebook-factory on GitHub">
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+                </svg>
+                View on GitHub
+              </a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="final-cta" id="install">
+        <h2>Stop dumping. Start retrieving.</h2>
+        <div class="install-box mono">npx @king-context/cli init</div>
+        <div class="cta-row">
+          <a class="button primary" href="#docs">Quick Start</a>
+          <a class="button github" href="#github" aria-label="Star on GitHub">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+            </svg>
+            Star on GitHub
+          </a>
+        </div>
+      </section>
+
+      <footer id="github">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="brand" href="#"><span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 2h4v6h2.1L14 2h4l-6.2 7.3L18 18h-4.5l-4.4-6.4H7V18H3V2Z" fill="#EEEEEC"/></svg></span>King Context</a>
+            <span class="dev-credit mono">dev by <strong>deandevz</strong> with <span class="coffee" aria-hidden="true">☕️</span></span>
+          </div>
+          <div class="footer-col">
+            <strong>Platform</strong>
+            <a href="#docs">Docs</a>
+            <a href="#install">CLI Guide</a>
+            <a href="#benchmarks">Benchmarks</a>
+            <a href="#docs">Roadmap</a>
+          </div>
+          <div class="footer-col">
+            <strong>Community</strong>
+            <a href="#github">GitHub</a>
+            <a href="#github">Issues</a>
+            <a href="#github">Discord</a>
+            <a href="#github">Twitter</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  </body>
+</html>
