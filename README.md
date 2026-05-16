@@ -16,26 +16,26 @@ If you want to learn what King Context actually does, head to the main repo: [ki
 
 ## Tech stack
 
-React 19, Vite, TypeScript, Tailwind CSS v4, Wouter for routing, Radix UI primitives, Framer Motion. Pure static output, no backend, no database, no runtime dependencies on the host.
+Astro, TypeScript, static CSS, and optimized image assets. Pure static output, no backend, no database, no runtime dependencies on the host.
 
 ## Run locally
 
 ```bash
 git clone https://github.com/deandevz/king-context-landing-page.git
 cd king-context-landing-page
-npm install
-npm run dev:client
+pnpm install
+pnpm run dev
 ```
 
-Open http://localhost:5000.
+Open http://localhost:4321.
 
 ## Build
 
 ```bash
-npm run build
+pnpm run build
 ```
 
-Output goes to `dist/public/`. The site is fully static, so any host that serves files works (GitHub Pages, Vercel, Netlify, Cloudflare Pages, S3, plain nginx).
+Output goes to `dist/`. The site is fully static, so any host that serves files works (GitHub Pages, Vercel, Netlify, Cloudflare Pages, S3, plain nginx).
 
 ## Deploy
 
@@ -45,11 +45,16 @@ A GitHub Actions workflow at `.github/workflows/deploy.yml` builds and deploys t
 2. In Settings, Pages, set Source to "GitHub Actions"
 3. Push to main
 
+The workflow sets the Astro `BASE_PATH` automatically:
+
+- `https://user.github.io/repo-name/` uses `/repo-name`
+- `https://user.github.io/` uses `/`
+
 For a custom domain, see GitHub's docs on configuring a CNAME for Pages.
 
 ## Customize
 
-Everything in `client/src/` is yours to change. Colors, copy, layout, components, illustrations. The only constraints come from the license: keep your fork open source under AGPL-3.0, and credit upstream where it makes sense.
+The page lives in `src/pages/index.astro`, global styles live in `src/styles/global.css`, and images live in `src/assets/`. Colors, copy, layout, and visuals are yours to change. The only constraints come from the license: keep your fork open source under AGPL-3.0, and credit upstream where it makes sense.
 
 If you ship something interesting on top of this, open an issue or PR upstream so others can find it.
 
